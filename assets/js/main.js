@@ -218,6 +218,10 @@
     var wishForm = document.querySelector('.lf-ucapan form');
     var wishListWrap = document.querySelector('.lf-ucapan .wish_noimage_wrap');
 
+    // Handler ucapan sudah dipasang oleh script di index.html (UCAPAN_API Google Apps Script / ucapan.php).
+    // Kalau handler ini ikut jalan, submit terkirim dua kali dan fetch ke /ucapan.php menampilkan toast error.
+    if (window.__lfWishAPI) return;
+
     function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
