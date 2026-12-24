@@ -1795,7 +1795,7 @@ akad</p>
       }
       function hookWishForm() {
         const sec = document.querySelector('.lf-ucapan'); if (!sec) return;
-        const btn = sec.querySelector('button[type="submit"]'); if (!btn || btn.dataset.hooked) return; btn.dataset.hooked = '1';
+        const btn = sec.querySelector('button[type="submit"]'); if (!btn || btn.__lfHooked) return; btn.__lfHooked = true;
         btn.addEventListener('click', async e => {
           e.preventDefault();
           const inputs = sec.querySelectorAll('input,textarea');
