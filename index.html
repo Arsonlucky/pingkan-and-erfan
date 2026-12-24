@@ -1763,7 +1763,17 @@ akad</p>
       }
       // ---- Ucapan: simpan ke server folder ucapan/, fallback localStorage ----
       function esc(s) { return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+      let wishCache = [];
+      function wishToast(msg) {
+        let toast = document.querySelector('.lf-toast');
+        if (!toast) { toast = document.createElement('div'); toast.className = 'lf-toast'; document.body.appendChild(toast); }
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
+      }
       function renderWishes(list) {
+        wishCache = Array.isArray(list) ? list : [];
         const wrap = document.querySelector('.lf-ucapan .moment-list .container') || document.querySelector('.lf-ucapan .bubble-chat');
         if (!wrap) return;
         if (!list.length) { wrap.innerHTML = '<p style="text-align:center;opacity:.7">Belum ada ucapan. Jadilah yang pertama 💌</p>'; return; }
@@ -1802,6 +1812,7 @@ akad</p>
           const data = { nama: (inputs[0]?.value || '').trim(), alamat: (inputs[1]?.value || '').trim(), ucapan: (inputs[2]?.value || '').trim() };
           if (!data.nama || !data.ucapan) { alert('Nama dan ucapan wajib diisi ya'); return; }
           btn.disabled = true;
+          let sent = false;
           try {
             if (UCAPAN_API) {
               // text/plain dipakai agar tidak memicu preflight OPTIONS (Google Apps Script tidak melayani OPTIONS)
@@ -1814,13 +1825,38 @@ akad</p>
               const j = await r.json().catch(() => ({}));
               if (j.error) throw 0;
             }
+            sent = true;
           } catch (err) {
             const list = JSON.parse(localStorage.getItem('ucapan') || '[]'); list.unshift(data);
             localStorage.setItem('ucapan', JSON.stringify(list));
           }
           btn.disabled = false;
-          inputs.forEach(i => i.value = ''); loadWishes();
+          inputs.forEach(i => i.value = '');
+          if (sent) {
+            // Tampilkan ucapan baru langsung di puncak daftar (tanpa menunggu server), lalu sinkron ulang
+            const item = wishNormalize([Object.assign({ waktu: new Date().toISOString() }, data)])[0];
+            renderWishes([item].concat(wishCache.filter(w => !(w.nama === item.nama && w.ucapan === item.ucapan))));
+            wishToast('Terima kasih atas doa & ucapannya! 💌');
+            refreshWishes(item);
+          } else {
+            loadWishes();
+            wishToast('Ucapan tersimpan di perangkat ini (mode offline)');
+          }
         });
+      }
+      // Cek ulang daftar dari server beberapa kali sampai entri baru ikut terbaca (supaya sinkron dengan Sheet)
+      async function refreshWishes(item) {
+        for (const delay of [900, 2200, 4000]) {
+          await new Promise(r => setTimeout(r, delay));
+          try {
+            const r = await fetch(UCAPAN_API || 'ucapan.php', { cache: 'no-store' });
+            if (!r.ok) continue;
+            const list = wishNormalize(await r.json());
+            if (list.some(w => w.nama === item.nama && w.ucapan === item.ucapan)) { renderWishes(list); return; }
+            // server belum memuat entri baru → pertahankan item optimistik di puncak daftar
+            renderWishes([item].concat(list.filter(w => !(w.nama === item.nama && w.ucapan === item.ucapan))));
+          } catch (e) { }
+        }
       }
       // ---- Nama tamu dari URL: ?to=Nama%20Tamu  atau  /Nama-Tamu (lewat 404.html) ----
       function getGuestName() {
