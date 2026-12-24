@@ -1773,7 +1773,7 @@ akad</p>
       //   1) Buat Google Sheet -> menu Extensions -> Apps Script -> tempel isi backend/Code.gs -> Deploy > New deployment > Web app
       //      Execute as: Me | Who has access: Anyone -> copy URL .../exec
       //   2) Tempel URL-nya di bawah (atau set window.UCAPAN_API sebelum script ini dimuat)
-      const UCAPAN_API = (window.UCAPAN_API || '').trim();
+      const UCAPAN_API = 'https://script.google.com/macros/s/AKfycbxhB8PE1m0WmvuwACNdC8cQhdI2YcbwMx0YIIGIN40Dvl2G-cyfmrqxDJfZKgeJPaHyCA/exec';
       function wishNormalize(list) {
         return (Array.isArray(list) ? list : []).filter(Boolean).slice(0, 300).map(w => ({
           nama: String(w.nama || '').slice(0, 80),
