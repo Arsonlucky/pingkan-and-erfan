@@ -1,0 +1,282 @@
+.lf-borang * { font-family: var(--rsvp-btn-font, inherit) !important; }
+.lf-ucapan * { font-family: var(--wish-btn-font, inherit) !important; }
+.lf-hadiah * { font-family: var(--gift-btn-font, inherit) !important; }
+.lf-borang, .lf-ucapan, .lf-hadiah, .lf-kalender, .lf-hitung { align-self: stretch !important; font-size: 13px; }
+.lf-borang input, .lf-borang select, .lf-borang textarea, .lf-hadiah input, .lf-hadiah select, .lf-hadiah textarea {
+  background: transparent !important; border: 0 !important; border-bottom: 1px solid currentColor !important; border-radius: 0 !important; color: inherit !important; font-size: 13px !important; }
+.lf-borang input::placeholder, .lf-borang textarea::placeholder, .lf-hadiah input::placeholder, .lf-hadiah textarea::placeholder { color: inherit !important; opacity: .6; }
+.lf-borang label, .lf-borang p, .lf-hadiah p, .lf-hadiah label { color: inherit !important; }
+.lf-ucapan input, .lf-ucapan textarea { background: rgba(255,255,255,.55) !important; border: 1px solid rgba(0,0,0,.12) !important; border-radius: 0px !important; color: inherit !important; font-size: 13px !important; }
+.lf-borang button, .lf-ucapan button, .lf-hadiah button { font-weight: 600 !important; font-size: 11px !important; letter-spacing: .16em !important; text-transform: uppercase !important; border-radius: 999px !important; }
+.lf-hadiah .gw__btn { color: rgba(255,255,255,.96) !important; }
+.lf-borang .custom-control-label::before { border-color: currentColor !important; background-color: transparent !important; box-shadow: none !important; }
+.lf-borang .custom-control-input:checked ~ .custom-control-label::before { background-color: currentColor !important; }
+.lf-ucapan b { font-weight: 700; font-size: 14px; letter-spacing: .03em; color: inherit; }
+.lf-ucapan .message-wish { border-radius: 0px !important; box-shadow: none !important; }
+.lf-kalender .db-cal__title { font-size: 13px; letter-spacing: .3em; }
+.lf-tombol .btn-widget { font-weight: 600 !important; letter-spacing: .18em !important; height: 40px; padding: 0 24px !important; display: inline-flex !important; align-items: center; justify-content: center;
+  width: 100%; white-space: nowrap; box-sizing: border-box; }
+.lf-tombol-garis .btn-widget { border: 1px solid currentColor !important; background: transparent !important; }
+.lf-tombol .btn-widget:active, .lf-tombol-buka .obtn-widget:active { transform: scale(.98); }
+.lf-hias:not(.is-editor) { pointer-events: none; }
+.lf-jeda { opacity: 0; }
+
+.lf-hias:not(.is-editor) { pointer-events: none; }
+/* judul raksasa: Didone kontras tinggi, rapat, tanpa pemenggalan kata */
+.lf-besar .text-block { font-optical-sizing: auto; text-wrap: balance; word-break: normal; overflow-wrap: normal; }
+/* LOVE: Didone tebal seperti acuan (batang 31 px) = garis tepi sewarna; LO dirampingkan, VE lebar sampai E terpotong tepi kanan */
+.lf-love .text-block { white-space: nowrap; -webkit-text-stroke: 5px currentColor; paint-order: stroke fill; transform: scaleX(.92); transform-origin: 0 50%; }
+.lf-love-ve .text-block { transform: none; }
+.lf-nama .text-block { -webkit-text-stroke: .5px currentColor; }
+.lf-seksi-hero .lf-nama .text-block, .lf-tgl-hero .text-block { text-shadow: 0 1px 14px rgba(0, 0, 0, .3); }
+.lf-gelap-hero { background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .34) 70%, rgba(0, 0, 0, .4)); pointer-events: none; }
+/* pudar kertas di puncak foto hero (acuan: langit terang) supaya kepala majalah terbaca di foto apa pun */
+.lf-pudar { -webkit-mask: linear-gradient(to bottom, rgba(0, 0, 0, .78), rgba(0, 0, 0, .45) 45%, rgba(0, 0, 0, 0)); mask: linear-gradient(to bottom, rgba(0, 0, 0, .78), rgba(0, 0, 0, .45) 45%, rgba(0, 0, 0, 0)); pointer-events: none; }
+.lf-sapa .text-block { text-wrap: pretty; }
+/* monogram: hanya huruf pertama nama */
+.lf-inisial .text-block { font-size: 0 !important; line-height: 0 !important; letter-spacing: 0 !important; white-space: nowrap; }
+.lf-inisial .text-block::first-letter { font-size: 25px; line-height: 1; text-transform: uppercase; }
+/* gelap di kaki sampul supaya nama putih terbaca di foto apa pun */
+.lf-gelap { background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .58) 55%, rgba(0, 0, 0, .7)); pointer-events: none; }
+/* nomor butir + garis pendek di bawahnya (acuan DETAIL 01 + garis) */
+.lf-nomor .text-block::after { content: ''; display: block; width: 44px; height: 1px; margin-top: 17px; background: currentColor; opacity: .85; }
+/* kalender: judul bulan memakai teks Didone di atasnya; hari H = bulatan warna panel */
+.lf-kalender .db-cal__title { display: none; }
+.lf-kalender .db-cal--month { font-size: 13px !important; }
+.lf-kalender .db-cal__head { font-size: 10.5px; letter-spacing: .08em; opacity: .7; margin-bottom: 8px; }
+.lf-kalender .db-cal__cell { padding: 7px 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+.lf-kalender .db-cal__cell.muted { opacity: 0; }
+.lf-kalender .db-cal__heart { width: 31px; height: 31px; border-radius: 50%; transform: translate(-50%, -50%); }
+.lf-kalender .db-cal__heart::before, .lf-kalender .db-cal__heart::after { display: none; }
+/* garis waktu: titik bulat, garis menyambung ke titik berikut, butir terakhir lebih pendek */
+.lf-titik { border-radius: 50%; }
+.lf-rd-item:last-child .lf-garis-v { height: 62px !important; }
+.lf-rd-wrap { padding-bottom: 4px; }
+/* hati coretan + lubang film = masker, warnanya token */
+.lf-hati { -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2034%2030%27%3E%3Cpath%20d%3D%27M17.5%2027.5C11%2022.4%204.2%2017.6%203.4%2011.4%202.7%206.2%206.6%202.6%2010.8%203.3c3%20.5%205%203%206.2%205.6%201.4-3.1%204.1-5.8%207.6-5.6%204.3.3%207.1%204.4%206.1%208.9-1.2%205.6-6.8%2010.4-12.8%2014.9%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2034%2030%27%3E%3Cpath%20d%3D%27M17.5%2027.5C11%2022.4%204.2%2017.6%203.4%2011.4%202.7%206.2%206.6%202.6%2010.8%203.3c3%20.5%205%203%206.2%205.6%201.4-3.1%204.1-5.8%207.6-5.6%204.3.3%207.1%204.4%206.1%208.9-1.2%205.6-6.8%2010.4-12.8%2014.9%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; }
+.lf-lubang { -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2013%2033%27%3E%3Crect%20x%3D%270%27%20y%3D%277%27%20width%3D%2713%27%20height%3D%2719%27%20rx%3D%272.6%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") top center / 13px 33px repeat-y; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2013%2033%27%3E%3Crect%20x%3D%270%27%20y%3D%277%27%20width%3D%2713%27%20height%3D%2719%27%20rx%3D%272.6%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") top center / 13px 33px repeat-y; }
+.lf-film { border-radius: 3px; box-shadow: 0 18px 30px -18px rgba(0, 0, 0, .55); }
+/* tombol pil bergaris (acuan OTKRYT KARTU) + tombol buka sampul */
+.lf-tombol-pil .btn-widget, .lf-tombol-buka .obtn-widget { border: 1px solid currentColor !important; background: transparent !important; border-radius: 999px !important; height: 44px !important;
+  font-weight: 500 !important; font-size: 13px !important; letter-spacing: .08em !important; text-transform: uppercase !important; box-shadow: none !important; }
+.lf-tombol-buka .obtn-widget { padding: 0 34px !important; display: inline-flex !important; align-items: center; min-width: 214px; justify-content: center; }
+.lf-tamu .gn-name { display: block; line-height: 1.2; font-weight: 400 !important; }
+/* galeri: tiap foto ketiga melebar penuh, sudut tegas seperti foto acuan */
+.lf-galeri .gb-grid { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+.lf-galeri .gb-gimg { aspect-ratio: 4 / 5 !important; width: 100%; height: auto; object-fit: cover; border-radius: 0 !important; }
+.lf-galeri .gb-gimg:nth-child(3n+1) { grid-column: 1 / -1; aspect-ratio: 16 / 10 !important; }
+/* borang: garis bawah tipis, tombol pil bergaris */
+.lf-borang input, .lf-borang select, .lf-borang textarea { border-bottom-color: currentColor !important; }
+.lf-seksi .lf-borang button.btn, .lf-seksi .lf-hadiah button, .lf-seksi .lf-ucapan button.btn { background: transparent !important; color: inherit !important; border: 1px solid currentColor !important; border-radius: 999px !important;
+  font-weight: 500 !important; height: 44px; box-shadow: none !important; }
+.lf-hadiah .gw__btn { color: inherit !important; }
+.lf-hadiah .gw__bank { background: transparent !important; color: inherit !important; border: 1px solid rgba(0, 0, 0, .16) !important; border-radius: 0 !important; box-shadow: none !important; }
+.lf-hadiah .gw__bank-name { font-family: var(--gift-btn-font, inherit); letter-spacing: .02em; }
+.lf-hadiah .gw__tab { border-color: currentColor !important; border-radius: 999px !important; }
+.lf-hadiah .gw__tab.is-active { background: var(--gift-accent) !important; color: rgba(255, 255, 255, .96) !important; box-shadow: none !important; }
+.lf-ucapan input, .lf-ucapan textarea { background: transparent !important; border: 0 !important; border-bottom: 1px solid currentColor !important; border-radius: 0 !important; }
+.km{--km-paper:#eee2df !important;--km-ink:#2a1317 !important;--km-accent:#6b2633 !important;--km-on-accent:#eee2df !important;--km-line:#cfc1bf !important;--km-tint:#decac9 !important;--km-mute:#827071 !important;}
+@media (prefers-reduced-motion: reduce) { .animate__animated { animation: none !important; } }
+
+/* grup alur 390 berkunci proporsi: kotak luar setinggi isi yang sudah diskala (patchLebarHpBesar) */
+.lf-skala:not(.is-editor) { height: auto !important; }
+
+/* === Custom Polish & Interactive Helpers === */
+html {
+  scroll-behavior: smooth;
+}
+.loading-screen {
+  display: none !important;
+}
+.lf-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(42, 19, 23, 0.92);
+  color: #eee2df;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.lf-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.lf-galeri .gb-gimg {
+  cursor: pointer;
+}
+.lf-tamu .guest-name-value {
+  margin: 2px 0 0;
+  font-family: "Bodoni Moda", serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: inherit;
+}
+
+/* Tampilkan tombol Buka Undangan di semua ukuran layar */
+.dl-desktop [data-type="open_button"] {
+  display: block !important;
+}
+.lf-tombol-buka .obtn-widget {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 26px !important;
+  border: 1px solid rgba(238, 226, 223, 0.75) !important;
+  border-radius: 999px !important;
+  font-family: "Manrope", sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.lf-tombol-buka .obtn-widget:hover {
+  background-color: rgba(238, 226, 223, 0.15) !important;
+}
+
+/* Peta Lokasi Embed */
+.lf-map-wrap {
+  margin: 18px 25px 0;
+  width: calc(100% - 50px);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(42, 19, 23, 0.14);
+  background: rgba(255, 255, 255, 0.5);
+  aspect-ratio: 16 / 10;
+}
+.lf-map-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  filter: grayscale(100%) contrast(115%) brightness(102%);
+}
+
+/* === Mobile-Only Centered Layout === */
+html, body {
+  overflow-x: hidden;
+  background-color: #e2d2ce;
+}
+
+.dl-side {
+  display: none !important;
+}
+
+.dl-desktop {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #e2d2ce;
+}
+
+.dl-col {
+  width: 100% !important;
+  max-width: 430px !important;
+  margin: 0 auto !important;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(42, 19, 23, 0.14);
+}
+
+.lf-skala:not(.is-editor) {
+  overflow: hidden;
+}
+
+/* Perbaiki lebar nama inisial di Sampul & Hero agar tidak terpotong/berantakan */
+[data-block-id="text-mwii5vq9-4"],
+[data-block-id="text-mwii5vqa-k"] {
+  left: 16px !important;
+  width: 158px !important;
+  text-align: right !important;
+  white-space: nowrap;
+}
+[data-block-id="text-mwii5vq9-6"],
+[data-block-id="text-mwii5vqa-m"] {
+  left: 216px !important;
+  width: 158px !important;
+  text-align: left !important;
+  white-space: nowrap;
+}
+
+/* Pastikan elemen teks, tombol, dan grid di dalam section selalu muat rapi di layar HP */
+.lf-seksi {
+  overflow-x: hidden;
+}
+.lf-seksi > .wb-children > .widget-block {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.lf-seksi .text-block {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Tablet (640px - 1023px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .dl-col {
+    width: min(92vw, 580px) !important;
+    box-shadow: 0 20px 60px rgba(42, 19, 23, 0.14);
+  }
+}
+
+/* Desktop (>= 1024px): Split-screen editorial layout */
+@media (min-width: 1024px) {
+  .dl-desktop {
+    display: flex;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .dl-col {
+    width: 100% !important;
+    max-width: 1360px;
+    display: grid;
+    grid-template-columns: minmax(380px, 44%) minmax(0, 1fr);
+    align-items: start;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+
+  .dl-col__cover {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background: rgb(42, 19, 23);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .dl-col__content {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    background: #fff;
+    box-shadow: 0 0 50px rgba(42, 19, 23, 0.08);
+  }
+
+  .dl-col > footer {
+    grid-column: 2;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    background: #fff;
+  }
+
+  .lf-galeri .gb-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px !important;
+  }
+  .lf-galeri .gb-gimg:nth-child(3n+1) {
+    grid-column: auto;
+    aspect-ratio: 4 / 5 !important;
+  }
+}
