@@ -1768,9 +1768,29 @@ akad</p>
         if (!list.length) { wrap.innerHTML = '<p style="text-align:center;opacity:.7">Belum ada ucapan. Jadilah yang pertama 💌</p>'; return; }
         wrap.innerHTML = list.map(w => '<div data-v-36a96654="" class="item-wish"><div data-v-36a96654="" class="row" style="margin:0px;"><div data-v-36a96654="" class="col-2" style="padding:0px;"><div data-v-36a96654="" class="avatar-item" style="background-color:rgb(133,173,173);">' + esc((w.nama || '?')[0].toUpperCase()) + '</div></div><div data-v-36a96654="" class="col-10"><div data-v-36a96654="" class="message-wish" style="background-color:var(--wish-item-bg,#faf6f4);"><div data-v-36a96654="" class="arrow-left" style="border-right:7px solid var(--wish-item-bg,#faf6f4);color:var(--wish-item-text,#ff1900);"></div><p data-v-36a96654="" style="color:var(--wish-item-text,#ff1900)!important;"><b data-v-36a96654=""> ' + esc(w.nama) + '</b>' + (w.alamat ? '<br data-v-36a96654="">at ' + esc(w.alamat) : '') + '</p><p data-v-36a96654="" style="color:var(--wish-item-text,#ff1900)!important;">"' + esc(w.ucapan) + '"</p></div></div></div></div>').join('');
       }
+      // ---- Ucapan: Google Apps Script (untuk GitHub Pages) / ucapan.php (hosting PHP) / localStorage ----
+      // Cara aktifkan untuk GitHub Pages:
+      //   1) Buat Google Sheet -> menu Extensions -> Apps Script -> tempel isi backend/Code.gs -> Deploy > New deployment > Web app
+      //      Execute as: Me | Who has access: Anyone -> copy URL .../exec
+      //   2) Tempel URL-nya di bawah (atau set window.UCAPAN_API sebelum script ini dimuat)
+      const UCAPAN_API = (window.UCAPAN_API || '').trim();
+      function wishNormalize(list) {
+        return (Array.isArray(list) ? list : []).filter(Boolean).slice(0, 300).map(w => ({
+          nama: String(w.nama || '').slice(0, 80),
+          alamat: String(w.alamat || '').slice(0, 80),
+          ucapan: String(w.ucapan || '').slice(0, 500),
+          waktu: w.waktu || ''
+        }));
+      }
       async function loadWishes() {
-        try { const r = await fetch('ucapan.php'); if (!r.ok) throw 0; renderWishes(await r.json()); }
-        catch (e) { renderWishes(JSON.parse(localStorage.getItem('ucapan') || '[]')); }
+        try {
+          const url = UCAPAN_API || 'ucapan.php';
+          const r = await fetch(url, { cache: 'no-store' });
+          if (!r.ok) throw 0;
+          renderWishes(wishNormalize(await r.json()));
+        } catch (e) {
+          renderWishes(wishNormalize(JSON.parse(localStorage.getItem('ucapan') || '[]')));
+        }
       }
       function hookWishForm() {
         const sec = document.querySelector('.lf-ucapan'); if (!sec) return;
@@ -1778,17 +1798,46 @@ akad</p>
         btn.addEventListener('click', async e => {
           e.preventDefault();
           const inputs = sec.querySelectorAll('input,textarea');
-          const data = { nama: inputs[0]?.value.trim(), alamat: inputs[1]?.value.trim(), ucapan: inputs[2]?.value.trim() };
+          const data = { nama: (inputs[0]?.value || '').trim(), alamat: (inputs[1]?.value || '').trim(), ucapan: (inputs[2]?.value || '').trim() };
           if (!data.nama || !data.ucapan) { alert('Nama dan ucapan wajib diisi ya'); return; }
+          btn.disabled = true;
           try {
-            const r = await fetch('ucapan.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-            if (!r.ok) throw 0;
+            if (UCAPAN_API) {
+              // text/plain dipakai agar tidak memicu preflight OPTIONS (Google Apps Script tidak melayani OPTIONS)
+              const r = await fetch(UCAPAN_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+              const j = r.ok ? await r.json().catch(() => ({})) : {};
+              if (!r.ok || j.ok === false) throw 0;
+            } else {
+              const r = await fetch('ucapan.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+              if (!r.ok) throw 0;
+              const j = await r.json().catch(() => ({}));
+              if (j.error) throw 0;
+            }
           } catch (err) {
             const list = JSON.parse(localStorage.getItem('ucapan') || '[]'); list.unshift(data);
             localStorage.setItem('ucapan', JSON.stringify(list));
           }
+          btn.disabled = false;
           inputs.forEach(i => i.value = ''); loadWishes();
         });
+      }
+      // ---- Nama tamu dari URL: ?to=Nama%20Tamu  atau  /Nama-Tamu (lewat 404.html) ----
+      function getGuestName() {
+        const p = new URLSearchParams(location.search);
+        let name = p.get('to') || p.get('kepada') || p.get('nama') || p.get('guest') || p.get('n') || '';
+        if (!name) {
+          let path = '';
+          try { path = decodeURIComponent((location.pathname || '/').replace(/^\/+|\/+$/g, '')); } catch (e) { path = ''; }
+          if (path && !/\.[a-z0-9]+$/i.test(path) && !/^(index|ucapan)$/i.test(path)) name = path.replace(/\+/g, ' ');
+        }
+        return String(name).replace(/\s+/g, ' ').trim().slice(0, 60);
+      }
+      function applyGuestName() {
+        const el = document.querySelector('.guest-name-value');
+        if (!el) return;
+        const name = getGuestName();
+        el.textContent = name || 'Bapak/Ibu/Saudara/i';
+        if (name) document.title = 'Undangan ' + name + ' — Pinkan & Erfan';
       }
       function applyAll() { renderCalendar(); renderCountdown(); renderDress(); }
       // terima perintah dari editor Python
@@ -1802,8 +1851,13 @@ akad</p>
           parent.postMessage({ type: 'undangan-config-value', config: CFG }, '*');
         }
       });
-      document.addEventListener('DOMContentLoaded', () => { try { applyAll(); } catch (e) { console.error(e) } loadWishes(); hookWishForm(); setInterval(renderCountdown, 1000); });
-      if (document.readyState !== 'loading') { try { applyAll(); } catch (e) { console.error(e) } loadWishes(); hookWishForm(); setInterval(renderCountdown, 1000); }
+      function initUndangan() {
+        try { applyAll(); } catch (e) { console.error(e) }
+        try { applyGuestName(); } catch (e) { console.error(e) }
+        loadWishes(); hookWishForm(); setInterval(renderCountdown, 1000);
+      }
+      document.addEventListener('DOMContentLoaded', initUndangan);
+      if (document.readyState !== 'loading') { initUndangan(); }
     })();
   </script>
 
